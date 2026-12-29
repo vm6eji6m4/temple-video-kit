@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "class_review",
+  "name": "課程回顧",
+  "note": "秒數是從以前的影片量出來再取整數的建議值，都可以改。pictures＝大約要幾個畫面",
+  "good_for": [
+    "一天或兩天的課程",
+    "研習",
+    "營隊"
+  ],
+  "total_seconds": 269,
+  "total_range": [
+    90,
+    360
+  ],
+  "photo_seconds": 3,
+  "video_seconds": 5,
+  "join_seconds": 0.8,
+  "section_join_seconds": 1.2,
+  "opening": {
+    "seconds": 5,
+    "lines": [
+      "單位",
+      "活動名稱",
+      "日期"
+    ],
+    "background": "場地外觀，沒有人的照片"
+  },
+  "ending": {
+    "seconds": 6,
+    "lines": [
+      "一句感謝的話"
+    ]
+  },
+  "sections": [
+    {
+      "section": "報到",
+      "what": [
+        "門口迎接",
+        "簽到",
+        "領資料"
+      ],
+      "seconds": 15,
+      "seconds_range": [
+        6,
+        45
+      ],
+      "pictures": 5,
+      "optional": false,
+      "keep_sound": false
+    },
+    {
+      "section": "準備",
+      "what": [
+        "排桌椅",
+        "備餐",
+        "手部近景"
+      ],
+      "seconds": 18,
+      "seconds_range": [
+        6,
+        60
+      ],
+      "pictures": 6,
+      "optional": true,
+      "keep_sound": false
+    },
+    {
+      "section": "儀式",
+      "what": [
+        "全景",
+        "動作",
+        "全體"
+      ],
+      "seconds": 39,
+      "seconds_range": [
+        10,
+        80
+      ],
+      "pictures": 11,
+      "optional": true,
+      "keep_sound": false,
+      "tip": "想一下這段適不適合給別人看"
+    },
+    {
+      "section": "上課",
+      "what": [
+        "講師",
+        "全場",
+        "學員表情",
+        "抄筆記"
+      ],
+      "seconds": 75,
+      "seconds_range": [
+        20,
+        150
+      ],
+      "pictures": 22,
+      "optional": false,
+      "keep_sound": false
+    },
+    {
+      "section": "討論",
+      "what": [
+        "分組",
+        "分享心得"
+      ],
+      "seconds": 24,
+      "seconds_range": [
+        9,
+        90
+      ],
+      "pictures": 7,
+      "optional": true,
+      "keep_sound": false
+    },
+    {
+      "section": "用餐",
+      "what": [
+        "菜色",
+        "打菜",
+        "同桌",
+        "廚房的人"
+      ],
+      "seconds": 33,
+      "seconds_range": [
+        12,
+        60
+      ],
+      "pictures": 10,
+      "optional": false,
+      "keep_sound": false
+    },
+    {
+      "section": "帶動",
+      "what": [
+        "動作整齊的全景",
+        "個人笑臉"
+      ],
+      "seconds": 45,
+      "seconds_range": [
+        15,
+        90
+      ],
+      "pictures": 9,
+      "optional": false,
+      "keep_sound": "ask",
+      "tip": "同一首歌只用一條聲音，不要把好幾支頭尾接起來"
+    },
+    {
+      "section": "大合照",
+      "what": [
+        "全體",
+        "工作人員"
+      ],
+      "seconds": 9,
+      "seconds_range": [
+        5,
+        15
+      ],
+      "pictures": 2,
+      "optional": true,
+      "keep_sound": false
+    }
+  ],
+  "too_long_shrink_first": [
+    "上課",
+    "討論",
+    "準備",
+    "儀式",
+    "用餐",
+    "帶動"
+  ],
+  "order_inside_section": "同一類的放一起，再照拍攝時間",
+  "music": {
+    "mood": "溫暖、中慢板",
+    "length": "要比片子長"
+  },
+  "ask_user": [
+    "給誰看？",
+    "大概多長？",
+    "有沒有喜歡的歌？",
+    "哪些畫面或人不要放？",
+    "有沒有想留現場聲音的地方？"
+  ],
+  "check_after": [
+    "單位、活動名稱、日期都對",
+    "字沒有蓋到人的臉",
+    "同一張照片沒有用兩次",
+    "音樂在片尾淡出，沒有突然斷掉",
+    "從頭到尾看過、聽過"
+  ]
+}

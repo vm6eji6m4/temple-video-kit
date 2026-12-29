@@ -1,0 +1,5 @@
+*.part
+/ffmpeg/
+/target/
+__pycache__/
+target/

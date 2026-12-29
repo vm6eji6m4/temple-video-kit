@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "id": "event_highlight",
+  "name": "活動精華",
+  "note": "只參考過 5 支以前的影片，每支段落都不太一樣，秒數比課程回顧更不準，都當建議值",
+  "good_for": [
+    "節慶活動",
+    "週年慶",
+    "表演會",
+    "親子活動"
+  ],
+  "total_seconds": 219,
+  "total_range": [
+    45,
+    360
+  ],
+  "photo_seconds": 3,
+  "video_seconds": 5,
+  "join_seconds": 0.8,
+  "section_join_seconds": 1.2,
+  "opening": {
+    "seconds": 5,
+    "lines": [
+      "單位",
+      "活動名稱",
+      "日期"
+    ],
+    "background": "場地外觀，沒有人的照片"
+  },
+  "ending": {
+    "seconds": 6,
+    "lines": [
+      "一句感謝的話"
+    ]
+  },
+  "sections": [
+    {
+      "section": "會場",
+      "what": [
+        "外觀",
+        "布置",
+        "來賓報到"
+      ],
+      "seconds": 20,
+      "seconds_range": [
+        6,
+        60
+      ],
+      "pictures": 6,
+      "optional": false,
+      "keep_sound": false
+    },
+    {
+      "section": "開場",
+      "what": [
+        "主持人",
+        "致詞",
+        "頒獎"
+      ],
+      "seconds": 24,
+      "seconds_range": [
+        6,
+        60
+      ],
+      "pictures": 6,
+      "optional": true,
+      "keep_sound": false
+    },
+    {
+      "section": "節目",
+      "what": [
+        "每個節目挑最好的 8～12 秒",
+        "全景和近景都要"
+      ],
+      "seconds": 80,
+      "seconds_range": [
+        20,
+        160
+      ],
+      "pictures": 9,
+      "optional": false,
+      "keep_sound": "ask",
+      "tip": "用影片，不要只放照片。要現場聲就把音樂壓低"
+    },
+    {
+      "section": "同樂",
+      "what": [
+        "一起做的事",
+        "作品",
+        "家人合影",
+        "笑臉"
+      ],
+      "seconds": 60,
+      "seconds_range": [
+        15,
+        150
+      ],
+      "pictures": 16,
+      "optional": false,
+      "keep_sound": false
+    },
+    {
+      "section": "大合照",
+      "what": [
+        "全體",
+        "各組"
+      ],
+      "seconds": 24,
+      "seconds_range": [
+        5,
+        70
+      ],
+      "pictures": 5,
+      "optional": true,
+      "keep_sound": false
+    }
+  ],
+  "too_long_shrink_first": [
+    "節目",
+    "同樂",
+    "開場",
+    "會場"
+  ],
+  "order_inside_section": "同一類的放一起，再照拍攝時間",
+  "music": {
+    "mood": "輕快、溫暖",
+    "length": "要比片子長"
+  },
+  "ask_user": [
+    "給誰看？",
+    "大概多長？",
+    "哪個節目一定要有？",
+    "節目要不要留現場聲音？",
+    "哪些畫面或人不要放？"
+  ],
+  "check_after": [
+    "單位、活動名稱、日期都對",
+    "字沒有蓋到人的臉",
+    "同一張照片沒有用兩次",
+    "音樂在片尾淡出，沒有突然斷掉",
+    "從頭到尾看過、聽過"
+  ]
+}

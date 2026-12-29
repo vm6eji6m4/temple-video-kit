@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "single_program",
+  "name": "單一節目錄影",
+  "note": "秒數都是建議值，使用者可以改。說明看同名的 .md",
+  "good_for": ["一首歌", "一段舞", "一場演講", "一堂課"],
+  "total": "照節目長度",
+  "sections": [
+    { "section": "開場", "what": "上台、站好、介紹", "seconds": [3, 10], "optional": true },
+    { "section": "節目", "what": "從頭到尾，中間盡量不剪", "seconds": null, "optional": false },
+    { "section": "收尾", "what": "鞠躬、掌聲", "seconds": [3, 8], "optional": true }
+  ],
+  "head_seconds_before_first_sound": [1, 2],
+  "tail_seconds_after_last_sound": [2, 4],
+  "ask_user": ["給誰看？", "開場和掌聲要不要留？", "錄了幾台？用哪一台的聲音？", "中間有沒有要拿掉的？"],
+  "check_after": ["頭尾有沒有被切掉", "聲音清楚，沒有忽大忽小", "畫面是正的，沒有黑畫面"]
+}
