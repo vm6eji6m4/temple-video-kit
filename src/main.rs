@@ -22,7 +22,7 @@ use util::{fail, Fail, Reply, R};
 
 /// (指令, 帶值的選項, 開關, 說明)
 const COMMANDS: [(&str, &[&str], &[&str], &str); 10] = [
-    ("check", &["--work", "--threads"], &[], "vkit check：看這台電腦能不能做"),
+    ("check", &["--work", "--threads"], &["--start"], "vkit check：看這台電腦能不能做（--start 是給「開始.cmd」用的，多印接下來怎麼做）"),
     ("new", &["--source", "--title", "--work", "--backup", "--threads"], &[], "vkit new --source <素材夾> --title <片名> [--work <工作夾>] [--backup yes|no]（只記下使用者說有沒有另外備份，不會幫忙備份）"),
     ("proxy", &["--work", "--height", "--ids", "--threads"], &[], "vkit proxy --work <工作夾> [--height 540] [--ids V001,V003]"),
     ("sheet", &["--work", "--per-video", "--ids", "--from", "--to", "--threads"], &[], "vkit sheet --work <工作夾> [--per-video 12]（1～48）[--ids V001,V003]（細看：一支一張，每支 36 格）[--from 秒 --to 秒]（只看那一段，--ids 只能一支）"),
@@ -33,6 +33,17 @@ const COMMANDS: [(&str, &[&str], &[&str], &str); 10] = [
     ("verify", &["--work"], &["--full"], "vkit verify --work <工作夾> [--full]"),
     ("report", &["--work"], &[], "vkit report --work <工作夾>"),
 ];
+
+/// 點兩下「開始.cmd」後，檢查完印在最下面的話。
+const NEXT: &str = "
+----------------------------------------
+這個視窗已經開在對的位置，請不要關掉。
+
+1. 把上面的字選起來，按 Ctrl+C，貼給你的 AI。
+2. 之後 AI 給你的指令（開頭都是 vkit），貼在這個視窗，按 Enter。
+3. 跑完，再把出現的字貼回給 AI。
+
+不用裝 Python。下次要用，再點兩下「開始.cmd」。";
 
 pub struct Args {
     values: HashMap<String, String>,
@@ -69,6 +80,9 @@ fn parse(raw: &[String]) -> R<(Option<usize>, Args, bool)> {
     let Some(first) = raw.first() else { return Ok((None, args, true)) };
     if first == "--help" || first == "-h" {
         return Ok((None, args, true));
+    }
+    if first == "--version" || first == "-V" {
+        return Ok((None, args, false));
     }
     let index = COMMANDS.iter().position(|c| c.0 == first).ok_or_else(|| Fail::new(2, format!("不認得的指令：{first}。打 vkit --help 看有哪些。")))?;
     let (_, values, flags, _) = COMMANDS[index];
@@ -148,7 +162,8 @@ fn execute(name: &str, args: &Args) -> R<Reply> {
 fn run(raw: &[String]) -> (String, Reply) {
     let command = raw.first().cloned().unwrap_or_default();
     let result = parse(raw).and_then(|(index, args, help)| match (index, help) {
-        (None, _) => {
+        (None, false) => Ok(Reply { message: format!("vkit {}", basic::VERSION), ..Default::default() }),
+        (None, true) => {
             let list: Vec<String> = COMMANDS.iter().map(|c| c.3.to_string()).collect();
             Ok(Reply { message: "vkit 的指令（每個都能加 --json、--help）".into(), outputs: list, ..Default::default() })
         }
@@ -198,6 +213,9 @@ fn main() {
         }
         for w in &r.warnings {
             let _ = writeln!(out, "提醒：{w}");
+        }
+        if command == "check" && without.iter().any(|a| a == "--start") {
+            let _ = writeln!(out, "{NEXT}");
         }
     }
     let _ = out.flush();
