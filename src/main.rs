@@ -4,6 +4,7 @@ mod card;
 mod ff;
 mod font;
 mod framework;
+mod get;
 mod media;
 mod out;
 mod photo;
@@ -21,7 +22,7 @@ use std::path::PathBuf;
 use util::{fail, Fail, Reply, R};
 
 /// (指令, 帶值的選項, 開關, 說明)
-const COMMANDS: [(&str, &[&str], &[&str], &str); 10] = [
+const COMMANDS: [(&str, &[&str], &[&str], &str); 11] = [
     ("check", &["--work", "--threads"], &["--start"], "vkit check：看這台電腦能不能做（--start 是給「開始.cmd」用的，多印接下來怎麼做）"),
     ("new", &["--source", "--title", "--work", "--backup", "--threads"], &[], "vkit new --source <素材夾> --title <片名> [--work <工作夾>] [--backup yes|no]（只記下使用者說有沒有另外備份，不會幫忙備份）"),
     ("proxy", &["--work", "--height", "--ids", "--threads"], &[], "vkit proxy --work <工作夾> [--height 540] [--ids V001,V003]"),
@@ -32,6 +33,7 @@ const COMMANDS: [(&str, &[&str], &[&str], &str); 10] = [
     ("export", &["--work", "--plan", "--handles", "--threads"], &[], "vkit export --work <工作夾> [--plan v01] [--handles 1.0]"),
     ("verify", &["--work"], &["--full"], "vkit verify --work <工作夾> [--full]"),
     ("report", &["--work"], &[], "vkit report --work <工作夾>"),
+    ("get-ffmpeg", &[], &[], "vkit get-ffmpeg：缺 ffmpeg 時，問過使用者本人才下載（「開始.cmd」會自己叫它）"),
 ];
 
 /// 點兩下「開始.cmd」後，檢查完印在最下面的話。
@@ -124,6 +126,7 @@ fn execute(name: &str, args: &Args) -> R<Reply> {
     args.number("--to", 0.0, 1e9)?;
     match name {
         "check" => return basic::check(args),
+        "get-ffmpeg" => return get::run(),
         "new" => return basic::new(args),
         _ => {}
     }

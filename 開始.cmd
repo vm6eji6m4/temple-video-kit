@@ -7,6 +7,9 @@ pushd "%~dp0"
 if not exist "%~dp0vkit.exe" goto missing
 set "PATH=%~dp0;%PATH%"
 set "NoDefaultCurrentDirectoryInExePath="
+rem Missing ffmpeg: asks first, downloads only after the user types Y.
+if not defined VKIT_FFMPEG_DIR if not exist "%~dp0ffmpeg\bin\ffmpeg.exe" "%~dp0vkit.exe" get-ffmpeg
+echo.
 "%~dp0vkit.exe" check --start
 echo.
 "%ComSpec%" /d /k

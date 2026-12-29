@@ -158,6 +158,41 @@ impl Guard {
         Ok(())
     }
 
+    /// 把下載夾裡核對過的檔放到 `ffmpeg`：授權檔先放，bin 最後放，bin 出現就代表齊了。
+    pub fn place_download(&self, temp: &Path, dir: &Path) -> R<()> {
+        self.check_dir(temp)?;
+        self.check_dir(dir)?;
+        for name in ["LICENSE", "README.txt"] {
+            let to = dir.join(name);
+            if to.symlink_metadata().is_err() {
+                win::move_file(&temp.join(name), &to, false)?;
+            }
+        }
+        win::move_file(&temp.join("bin"), &dir.join("bin"), false)?;
+        Ok(())
+    }
+
+    /// 清掉 get-ffmpeg 的下載夾：只刪自己會放進去的那幾個檔名，夾裡有別的東西就留著。
+    pub fn clear_download(&self, temp: &Path) -> R<()> {
+        if temp.symlink_metadata().is_err() {
+            return Ok(());
+        }
+        self.check_dir(temp)?;
+        for name in ["ffmpeg.zip", "bin/ffmpeg.exe", "bin/ffprobe.exe", "LICENSE", "README.txt"] {
+            let p = temp.join(name);
+            if p.symlink_metadata().is_ok() {
+                self.check_dir(p.parent().ok_or_else(|| Fail::new(1, "暫存檔沒有上層資料夾"))?)?;
+                std::fs::remove_file(&p)?;
+            }
+        }
+        let bin = temp.join("bin");
+        if bin.symlink_metadata().is_ok() {
+            std::fs::remove_dir(&bin)?;
+        }
+        std::fs::remove_dir(temp)?;
+        Ok(())
+    }
+
     fn fill_part(&self, dest: &Path, bytes: &[u8]) -> R<PathBuf> {
         let part = self.part(dest)?;
         let written = std::fs::OpenOptions::new().write(true).create_new(true).open(&part).and_then(|mut f| {

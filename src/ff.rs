@@ -149,7 +149,7 @@ impl Ff {
         };
         let ff = Ff { ffmpeg: dir.join("ffmpeg.exe"), ffprobe: dir.join("ffprobe.exe"), from_env, threads };
         if !ff.ffmpeg.is_file() || !ff.ffprobe.is_file() {
-            return fail(3, format!("找不到 ffmpeg.exe 和 ffprobe.exe（應該在 {}）。只缺這個，不用裝別的。做法在「說明\\第一次使用.md」的第 3 步：下載 ffmpeg，把它的 bin 資料夾放進 vkit.exe 旁邊的 ffmpeg 資料夾。", dir.display()));
+            return fail(3, format!("找不到 ffmpeg.exe 和 ffprobe.exe（應該在 {}）。只缺這個，不用裝別的。點兩下「開始.cmd」，打 Y 就會下載；下載不了，照「說明\\第一次使用.md」的第 3 步自己放。", dir.display()));
         }
         Ok(ff)
     }
